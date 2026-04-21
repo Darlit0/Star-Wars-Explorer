@@ -1,18 +1,16 @@
+import { useParams, useNavigate } from "react-router";
 import { useFetch } from "../hooks/useFetch";
 import type { Character } from "../types";
 
-interface CharacterDetailProps {
-  characterName: string;
-  onBack: () => void;
-}
-
-export default function CharacterDetail({ characterName, onBack }: CharacterDetailProps) {
+export default function CharacterDetail() {
+  const { name: characterName } = useParams<{ name: string }>();
+  const navigate = useNavigate();
   const { data: characters, loading, error } = useFetch<Character>("https://swapi.info/api/people");
 
   if (loading) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/characters")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-yellow-300">Chargement...</p>
@@ -23,7 +21,7 @@ export default function CharacterDetail({ characterName, onBack }: CharacterDeta
   if (error || !characters) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/characters")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-red-400">Erreur lors du chargement</p>
@@ -31,12 +29,12 @@ export default function CharacterDetail({ characterName, onBack }: CharacterDeta
     );
   }
 
-  const character = characters.find((c) => c.name === characterName);
+  const character = characters.find((c) => c.name === decodeURIComponent(characterName || ""));
 
   if (!character) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/characters")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-yellow-300">Personnage non trouvé</p>
@@ -46,7 +44,7 @@ export default function CharacterDetail({ characterName, onBack }: CharacterDeta
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
+      <button onClick={() => navigate("/characters")} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
         ← Retour
       </button>
 

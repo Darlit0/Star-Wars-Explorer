@@ -1,18 +1,16 @@
+import { useParams, useNavigate } from "react-router";
 import { useFetch } from "../hooks/useFetch";
 import type { Film } from "../types";
 
-interface FilmDetailProps {
-  filmName: string;
-  onBack: () => void;
-}
-
-export default function FilmDetail({ filmName, onBack }: FilmDetailProps) {
+export default function FilmDetail() {
+  const { title: filmName } = useParams<{ title: string }>();
+  const navigate = useNavigate();
   const { data: films, loading, error } = useFetch<Film>("https://swapi.info/api/films");
 
   if (loading) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/films")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-yellow-300">Chargement...</p>
@@ -23,7 +21,7 @@ export default function FilmDetail({ filmName, onBack }: FilmDetailProps) {
   if (error || !films) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/films")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-red-400">Erreur lors du chargement</p>
@@ -31,12 +29,12 @@ export default function FilmDetail({ filmName, onBack }: FilmDetailProps) {
     );
   }
 
-  const film = films.find((f) => f.title === filmName);
+  const film = films.find((f) => f.title === decodeURIComponent(filmName || ""));
 
   if (!film) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/films")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-yellow-300">Film non trouvé</p>
@@ -46,7 +44,7 @@ export default function FilmDetail({ filmName, onBack }: FilmDetailProps) {
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
+      <button onClick={() => navigate("/films")} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
         ← Retour
       </button>
 

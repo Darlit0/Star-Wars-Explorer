@@ -1,15 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import Card from "../components/Card";
 import type { Character } from "../types";
-import type { PageType } from "../hooks/useRouter";
 import { useFetch } from "../hooks/useFetch";
 
-interface CharactersProps {
-  onNavigate: (page: PageType, detail?: string) => void;
-}
-
-export default function Characters({ onNavigate }: CharactersProps) {
+export default function Characters() {
   const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
   const { data: characters, loading, error } = useFetch<Character>("https://swapi.info/api/people");
 
   if (loading) {
@@ -74,7 +71,7 @@ export default function Characters({ onNavigate }: CharactersProps) {
           {filteredCharacters.map((character) => (
             <Card
               key={character.url}
-              onClick={() => onNavigate("character-detail", character.name)}
+              onClick={() => navigate(`/characters/${encodeURIComponent(character.name)}`)}
               subtitle={character.birth_year || "Année inconnue"}
               title={character.name}
             />

@@ -1,15 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import Card from "../components/Card";
 import type { Film } from "../types";
-import type { PageType } from "../hooks/useRouter";
 import { useFetch } from "../hooks/useFetch";
 
-interface FilmsProps {
-  onNavigate: (page: PageType, detail?: string) => void;
-}
-
-export default function Films({ onNavigate }: FilmsProps) {
+export default function Films() {
   const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
   const { data: films, loading, error } = useFetch<Film>("https://swapi.info/api/films");
 
   if (loading) {
@@ -74,7 +71,7 @@ export default function Films({ onNavigate }: FilmsProps) {
           {filteredFilms.map((film) => (
             <Card
               key={film.url}
-              onClick={() => onNavigate("film-detail", film.title)}
+              onClick={() => navigate(`/films/${encodeURIComponent(film.title)}`)}
               subtitle={`Episode ${film.episode_id}`}
               title={film.title}
             />

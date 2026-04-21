@@ -1,11 +1,10 @@
-import type { PageType } from "../hooks/useRouter";
+import { Link, useLocation } from "react-router";
 
-interface HeaderProps {
-  onNavigate: (page: PageType, detail?: string) => void;
-  currentPage: PageType;
-}
+export default function Header() {
+  const location = useLocation();
 
-export default function Header({ onNavigate, currentPage }: HeaderProps) {
+  const isActive = (path: string) => location.pathname === path;
+
   return (
     <header
       className="bg-black dark:bg-black border-b-4 border-yellow-400 dark:border-yellow-500 shadow-lg"
@@ -21,44 +20,44 @@ export default function Header({ onNavigate, currentPage }: HeaderProps) {
         <nav>
           <ul className="flex flex-wrap gap-4 md:gap-8">
             <li>
-              <button
-                onClick={() => onNavigate("home")}
+              <Link
+                to="/"
                 className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  currentPage === "home" ? "text-yellow-100 drop-shadow-lg" : ""
+                  isActive("/") ? "text-yellow-100 drop-shadow-lg" : ""
                 }`}
               >
                 Accueil
-              </button>
+              </Link>
             </li>
             <li>
-              <button
-                onClick={() => onNavigate("films")}
+              <Link
+                to="/films"
                 className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  currentPage === "films" ? "text-yellow-100 drop-shadow-lg" : ""
+                  isActive("/films") || location.pathname.startsWith("/films/") ? "text-yellow-100 drop-shadow-lg" : ""
                 }`}
               >
                 Films
-              </button>
+              </Link>
             </li>
             <li>
-              <button
-                onClick={() => onNavigate("characters")}
+              <Link
+                to="/characters"
                 className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  currentPage === "characters" ? "text-yellow-100 drop-shadow-lg" : ""
+                  isActive("/characters") || location.pathname.startsWith("/characters/") ? "text-yellow-100 drop-shadow-lg" : ""
                 }`}
               >
                 Personnages
-              </button>
+              </Link>
             </li>
             <li>
-              <button
-                onClick={() => onNavigate("planets")}
+              <Link
+                to="/planets"
                 className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  currentPage === "planets" ? "text-yellow-100 drop-shadow-lg" : ""
+                  isActive("/planets") || location.pathname.startsWith("/planets/") ? "text-yellow-100 drop-shadow-lg" : ""
                 }`}
               >
                 Planètes
-              </button>
+              </Link>
             </li>
           </ul>
         </nav>

@@ -1,18 +1,16 @@
+import { useParams, useNavigate } from "react-router";
 import { useFetch } from "../hooks/useFetch";
 import type { Planet } from "../types";
 
-interface PlanetDetailProps {
-  planetName: string;
-  onBack: () => void;
-}
-
-export default function PlanetDetail({ planetName, onBack }: PlanetDetailProps) {
+export default function PlanetDetail() {
+  const { name: planetName } = useParams<{ name: string }>();
+  const navigate = useNavigate();
   const { data: planets, loading, error } = useFetch<Planet>("https://swapi.info/api/planets");
 
   if (loading) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/planets")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-yellow-300">Chargement...</p>
@@ -23,7 +21,7 @@ export default function PlanetDetail({ planetName, onBack }: PlanetDetailProps) 
   if (error || !planets) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/planets")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-red-400">Erreur lors du chargement</p>
@@ -31,12 +29,12 @@ export default function PlanetDetail({ planetName, onBack }: PlanetDetailProps) 
     );
   }
 
-  const planet = planets.find((p) => p.name === planetName);
+  const planet = planets.find((p) => p.name === decodeURIComponent(planetName || ""));
 
   if (!planet) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6">
+        <button onClick={() => navigate("/planets")} className="text-yellow-300 hover:text-yellow-100 mb-6">
           ← Retour
         </button>
         <p className="text-yellow-300">Planète non trouvée</p>
@@ -46,7 +44,7 @@ export default function PlanetDetail({ planetName, onBack }: PlanetDetailProps) 
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={onBack} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
+      <button onClick={() => navigate("/planets")} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
         ← Retour
       </button>
 
