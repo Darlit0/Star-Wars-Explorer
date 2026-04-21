@@ -1,4 +1,4 @@
-import CharactersList from "../components/CharactersList";
+import Card from "../components/Card";
 import type { Character } from "../types";
 
 const charactersData: Character[] = [
@@ -19,7 +19,15 @@ export default function Characters() {
       <h2 className="text-3xl font-bold mb-8 text-yellow-400">
         Personnages
       </h2>
-      <CharactersList items={charactersData} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {charactersData.map((character) => (
+          <Card
+            key={character.id}
+            href={`/personnages/${character.id}`}
+            title={character.name}
+          />
+        ))}
+      </div>
     </main>
   );
 }

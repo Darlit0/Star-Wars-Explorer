@@ -1,4 +1,4 @@
-import PlanetsList from "../components/PlanetsList";
+import Card from "../components/Card";
 import type { Planet } from "../types";
 
 const planetsData: Planet[] = [
@@ -19,7 +19,15 @@ export default function Planets() {
       <h2 className="text-3xl font-bold mb-8 text-yellow-400">
         Planètes
       </h2>
-      <PlanetsList items={planetsData} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {planetsData.map((planet) => (
+          <Card
+            key={planet.id}
+            href={`/planetes/${planet.id}`}
+            title={planet.name}
+          />
+        ))}
+      </div>
     </main>
   );
 }
