@@ -10,7 +10,15 @@ import PlanetDetail from "./pages/PlanetDetail";
 
 function AppContent() {
   return (
-    <div className="min-h-screen bg-black">
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#008080",
+        backgroundImage: "linear-gradient(45deg, #0099cc 25%, #00ccff 25%, #00ccff 50%, #0099cc 50%, #0099cc 75%, #00ccff 75%, #00ccff)",
+        backgroundSize: "40px 40px",
+        padding: "8px",
+      }}
+    >
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

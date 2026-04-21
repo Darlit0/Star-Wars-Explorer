@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import { useFetch } from "../hooks/useFetch";
+import DetailView, { type DetailSection } from "../components/DetailView";
 import type { Planet } from "../types";
 
 export default function PlanetDetail() {
@@ -42,67 +43,83 @@ export default function PlanetDetail() {
     );
   }
 
-  return (
-    <main className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={() => navigate("/planets")} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
-        ← Retour
-      </button>
+  const sections: DetailSection[] = [
+    {
+      title: "Caractéristiques géographiques",
+      fields: [
+        {
+          label: "Climat",
+          value: planet.climate,
+          format: (climate: string) => (climate !== "unknown" ? climate : "Inconnu"),
+        },
+        {
+          label: "Terrain",
+          value: planet.terrain,
+          format: (terrain: string) => (terrain !== "unknown" ? terrain : "Inconnu"),
+        },
+        {
+          label: "Diamètre",
+          value: planet.diameter,
+          format: (diameter: string) => (diameter !== "unknown" ? `${diameter} km` : "Inconnu"),
+        },
+        {
+          label: "Gravité",
+          value: planet.gravity,
+          format: (gravity: string) => (gravity !== "unknown" ? gravity : "Inconnue"),
+        },
+      ],
+    },
+    {
+      title: "Données orbitales",
+      fields: [
+        {
+          label: "Période de rotation",
+          value: planet.rotation_period,
+          format: (period: string) => (period !== "unknown" ? `${period} heures` : "Inconnue"),
+        },
+        {
+          label: "Période orbitale",
+          value: planet.orbital_period,
+          format: (period: string) => (period !== "unknown" ? `${period} jours` : "Inconnue"),
+        },
+        {
+          label: "Distance du soleil",
+          value: planet.diameter,
+          format: () => "N/A",
+        },
+        {
+          label: "Surface aqueuse",
+          value: planet.surface_water,
+          format: (water: string) => (water !== "unknown" ? `${water}%` : "Inconnue"),
+        },
+      ],
+    },
+    {
+      title: "Habitants et sociétés",
+      fields: [
+        {
+          label: "Population",
+          value: planet.population,
+          format: (pop: string) => (pop !== "unknown" ? pop : "Inconnue"),
+        },
+        {
+          label: "Résidents",
+          value: planet.residents.length,
+          format: (count: number) => `${count} résident(s)`,
+        },
+      ],
+    },
+    {
+      title: "Apparitions",
+      fields: [
+        {
+          label: "Films",
+          value: planet.films.length,
+          format: (count: number) => `${count} film(s)`,
+        },
+      ],
+    },
+  ];
 
-      <div className="star-wars-card rounded-lg p-8">
-        <h1 className="text-4xl font-bold text-yellow-400 mb-6">{planet.name}</h1>
-
-        <div className="grid grid-cols-2 gap-6 text-yellow-100">
-          <div>
-            <p className="text-yellow-400 font-bold">Climat</p>
-            <p>{planet.climate || "Inconnu"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Terrain</p>
-            <p>{planet.terrain || "Inconnu"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Diamètre</p>
-            <p>{planet.diameter ? `${planet.diameter} km` : "Inconnu"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Gravité</p>
-            <p>{planet.gravity || "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Période de rotation</p>
-            <p>{planet.rotation_period ? `${planet.rotation_period} heures` : "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Période orbitale</p>
-            <p>{planet.orbital_period ? `${planet.orbital_period} jours` : "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Surface aqueuse</p>
-            <p>{planet.surface_water ? `${planet.surface_water}%` : "0%"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Population</p>
-            <p>{planet.population || "Inconnue"}</p>
-          </div>
-
-          <div className="col-span-2">
-            <p className="text-yellow-400 font-bold">Résidents ({planet.residents.length})</p>
-            <p className="text-sm">{planet.residents.length} résident(s)</p>
-          </div>
-
-          <div className="col-span-2">
-            <p className="text-yellow-400 font-bold">Apparitions ({planet.films.length})</p>
-            <p className="text-sm">{planet.films.length} film(s)</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+  return <DetailView title={planet.name} backPath="/planets" sections={sections} />;
 }

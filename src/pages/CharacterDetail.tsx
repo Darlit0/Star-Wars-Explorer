@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import { useFetch } from "../hooks/useFetch";
+import DetailView, { type DetailSection } from "../components/DetailView";
 import type { Character } from "../types";
 
 export default function CharacterDetail() {
@@ -42,62 +43,83 @@ export default function CharacterDetail() {
     );
   }
 
-  return (
-    <main className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={() => navigate("/characters")} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
-        ← Retour
-      </button>
+  const sections: DetailSection[] = [
+    {
+      title: "Caractéristiques physiques",
+      fields: [
+        {
+          label: "Taille",
+          value: character.height,
+          format: (height: string) => (height !== "unknown" ? `${height} cm` : "Inconnue"),
+        },
+        {
+          label: "Masse",
+          value: character.mass,
+          format: (mass: string) => (mass !== "unknown" ? `${mass} kg` : "Inconnue"),
+        },
+        {
+          label: "Couleur de cheveux",
+          value: character.hair_color,
+          format: (color: string) => (color !== "unknown" ? color : "Inconnue"),
+        },
+        {
+          label: "Couleur de peau",
+          value: character.skin_color,
+          format: (color: string) => (color !== "unknown" ? color : "Inconnue"),
+        },
+        {
+          label: "Couleur des yeux",
+          value: character.eye_color,
+          format: (color: string) => (color !== "unknown" ? color : "Inconnue"),
+        },
+        {
+          label: "Genre",
+          value: character.gender,
+          format: (gender: string) => (gender !== "unknown" ? gender : "Inconnu"),
+        },
+      ],
+    },
+    {
+      title: "Informations personnelles",
+      fields: [
+        {
+          label: "Année de naissance",
+          value: character.birth_year,
+          format: (year: string) => (year !== "unknown" ? year : "Inconnue"),
+        },
+        {
+          label: "Monde d'origine",
+          value: character.homeworld,
+          format: (url: string) => (url && url !== "unknown" ? url.split("/").filter(Boolean).pop() || "Inconnu" : "Inconnu"),
+        },
+      ],
+    },
+    {
+      title: "Apparitions",
+      fields: [
+        {
+          label: "Films",
+          value: character.films.length,
+          format: (count: number) => `${count} film(s)`,
+        },
+        {
+          label: "Espèces",
+          value: character.species.length,
+          format: (count: number) => `${count} espèce(s)`,
+        },
+        {
+          label: "Véhicules",
+          value: character.vehicles.length,
+          format: (count: number) => `${count} véhicule(s)`,
+        },
+        {
+          label: "Vaisseaux",
+          value: character.starships.length,
+          format: (count: number) => `${count} vaisseau(x)`,
+        },
+      ],
+    },
+  ];
 
-      <div className="star-wars-card rounded-lg p-8">
-        <h1 className="text-4xl font-bold text-yellow-400 mb-6">{character.name}</h1>
-
-        <div className="grid grid-cols-2 gap-6 text-yellow-100">
-          <div>
-            <p className="text-yellow-400 font-bold">Année de naissance</p>
-            <p>{character.birth_year || "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Genre</p>
-            <p>{character.gender || "Inconnu"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Taille</p>
-            <p>{character.height ? `${character.height} cm` : "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Masse</p>
-            <p>{character.mass ? `${character.mass} kg` : "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Couleur de cheveux</p>
-            <p>{character.hair_color || "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Couleur de peau</p>
-            <p>{character.skin_color || "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Couleur des yeux</p>
-            <p>{character.eye_color || "Inconnue"}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Monde d'origine</p>
-            <p className="text-sm">{character.homeworld ? character.homeworld.split("/").pop() : "Inconnu"}</p>
-          </div>
-
-          <div className="col-span-2">
-            <p className="text-yellow-400 font-bold mb-2">Apparitions ({character.films.length})</p>
-            <p className="text-sm">{character.films.length} film(s)</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+  return <DetailView title={character.name} backPath="/characters" sections={sections} />;
 }

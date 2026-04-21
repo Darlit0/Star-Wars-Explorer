@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import { useFetch } from "../hooks/useFetch";
+import DetailView, { type DetailSection } from "../components/DetailView";
 import type { Film } from "../types";
 
 export default function FilmDetail() {
@@ -42,56 +43,65 @@ export default function FilmDetail() {
     );
   }
 
-  return (
-    <main className="max-w-4xl mx-auto px-4 py-8">
-      <button onClick={() => navigate("/films")} className="text-yellow-300 hover:text-yellow-100 mb-6 transition-colors">
-        ← Retour
-      </button>
+  const sections: DetailSection[] = [
+    {
+      title: "Informations générales",
+      fields: [
+        {
+          label: "Numéro d'épisode",
+          value: film.episode_id,
+        },
+        {
+          label: "Date de sortie",
+          value: film.release_date,
+          format: (date: string) => new Date(date).toLocaleDateString("fr-FR"),
+        },
+        {
+          label: "Réalisateur",
+          value: film.director,
+        },
+        {
+          label: "Producteur(s)",
+          value: film.producer,
+        },
+      ],
+    },
+    {
+      title: "Synopsis",
+      fields: [
+        {
+          label: "Générique d'ouverture",
+          value: film.opening_crawl,
+          colSpan: 2,
+        },
+      ],
+    },
+    {
+      title: "Contenus associés",
+      fields: [
+        {
+          label: "Personnages",
+          value: film.characters.length,
+          format: (count: number) => `${count} personnage(s)`,
+        },
+        {
+          label: "Planètes",
+          value: film.planets.length,
+          format: (count: number) => `${count} planète(s)`,
+        },
+        {
+          label: "Vaisseaux",
+          value: film.starships.length,
+          format: (count: number) => `${count} vaisseau(x)`,
+        },
+        {
+          label: "Véhicules",
+          value: film.vehicles.length,
+          format: (count: number) => `${count} véhicule(s)`,
+        },
+      ],
+    },
+  ];
 
-      <div className="star-wars-card rounded-lg p-8">
-        <h1 className="text-4xl font-bold text-yellow-400 mb-2">{film.title}</h1>
-        <p className="text-yellow-300 mb-6">Episode {film.episode_id}</p>
-
-        <div className="grid grid-cols-2 gap-6 mb-8 text-yellow-100">
-          <div>
-            <p className="text-yellow-400 font-bold">Date de sortie</p>
-            <p>{new Date(film.release_date).toLocaleDateString("fr-FR")}</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Réalisateur</p>
-            <p>{film.director}</p>
-          </div>
-
-          <div className="col-span-2">
-            <p className="text-yellow-400 font-bold">Producteur(s)</p>
-            <p>{film.producer}</p>
-          </div>
-        </div>
-
-        <div className="mb-8">
-          <p className="text-yellow-400 font-bold mb-3">Synopsis</p>
-          <p className="text-yellow-100 text-sm leading-relaxed italic">{film.opening_crawl}</p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-6 text-yellow-100 text-sm">
-          <div>
-            <p className="text-yellow-400 font-bold">Personnages ({film.characters.length})</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Planètes ({film.planets.length})</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Vaisseaux ({film.starships.length})</p>
-          </div>
-
-          <div>
-            <p className="text-yellow-400 font-bold">Véhicules ({film.vehicles.length})</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+  return <DetailView title={film.title} backPath="/films" sections={sections} />;
 }

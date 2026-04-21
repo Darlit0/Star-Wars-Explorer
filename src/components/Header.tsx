@@ -27,34 +27,30 @@ export default function Header() {
   };
 
   return (
-    <header
-      className="bg-black dark:bg-black border-b-4 border-yellow-400 dark:border-yellow-500 shadow-lg"
-      style={{ boxShadow: "0 0 30px rgba(255, 215, 0, 0.2)" }}
-    >
-      <div className="max-w-6xl mx-auto px-4 py-6">
-        <h1
-          className="text-4xl font-black text-yellow-400 dark:text-yellow-300 mb-4 tracking-wider"
-          style={{ textShadow: "2px 2px 8px rgba(0, 0, 0, 0.8)" }}
-        >
-          ⭐ STAR WARS EXPLORER ⭐
-        </h1>
+    <header className="window" style={{ margin: "8px", marginBottom: "16px" }}>
+      <div className="title-bar">
+        <div className="title-bar-content">
+          <span className="title-bar-text">⭐ STAR WARS EXPLORER ⭐</span>
+        </div>
+      </div>
+      <div className="window-body" style={{ padding: "8px" }}>
         <nav>
-          <ul className="flex flex-wrap gap-4 md:gap-8">
+          <div className="field-row">
             {navLinks.map((navLink) => (
-              <li key={navLink.path}>
-                <Link
-                  to={navLink.path}
-                  className={`inline-block px-2 py-2 font-semibold uppercase tracking-wider transition-all duration-200 border-b-4 ${
-                    isActive(navLink)
-                      ? "text-yellow-100 border-yellow-300 drop-shadow-lg"
-                      : "text-yellow-300 dark:text-yellow-200 border-transparent hover:text-yellow-100 hover:drop-shadow-lg"
-                  }`}
-                >
-                  {navLink.label}
-                </Link>
-              </li>
+              <Link
+                key={navLink.path}
+                to={navLink.path}
+                className={`btn ${isActive(navLink) ? "active" : ""}`}
+                style={{
+                  marginRight: "4px",
+                  fontWeight: isActive(navLink) ? "bold" : "normal",
+                  textDecoration: "none",
+                }}
+              >
+                {navLink.label}
+              </Link>
             ))}
-          </ul>
+          </div>
         </nav>
       </div>
     </header>
