@@ -1,9 +1,30 @@
 import { Link, useLocation } from "react-router";
 
+interface NavLink {
+  label: string;
+  path: string;
+  matchPaths?: string[];
+}
+
 export default function Header() {
   const location = useLocation();
 
-  const isActive = (path: string) => location.pathname === path;
+  const navLinks: NavLink[] = [
+    { label: "Accueil", path: "/" },
+    { label: "Films", path: "/films", matchPaths: ["/films", "/films/"] },
+    { label: "Personnages", path: "/characters", matchPaths: ["/characters", "/characters/"] },
+    { label: "Planètes", path: "/planets", matchPaths: ["/planets", "/planets/"] },
+  ];
+
+  const isActive = (navLink: NavLink) => {
+    if (navLink.matchPaths) {
+      return (
+        navLink.matchPaths.some((path) => location.pathname.startsWith(path)) ||
+        location.pathname === navLink.path
+      );
+    }
+    return location.pathname === navLink.path;
+  };
 
   return (
     <header
@@ -19,46 +40,20 @@ export default function Header() {
         </h1>
         <nav>
           <ul className="flex flex-wrap gap-4 md:gap-8">
-            <li>
-              <Link
-                to="/"
-                className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  isActive("/") ? "text-yellow-100 drop-shadow-lg" : ""
-                }`}
-              >
-                Accueil
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/films"
-                className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  isActive("/films") || location.pathname.startsWith("/films/") ? "text-yellow-100 drop-shadow-lg" : ""
-                }`}
-              >
-                Films
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/characters"
-                className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  isActive("/characters") || location.pathname.startsWith("/characters/") ? "text-yellow-100 drop-shadow-lg" : ""
-                }`}
-              >
-                Personnages
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/planets"
-                className={`text-yellow-300 dark:text-yellow-200 hover:text-yellow-100 font-semibold uppercase tracking-wider transition-all duration-200 hover:drop-shadow-lg ${
-                  isActive("/planets") || location.pathname.startsWith("/planets/") ? "text-yellow-100 drop-shadow-lg" : ""
-                }`}
-              >
-                Planètes
-              </Link>
-            </li>
+            {navLinks.map((navLink) => (
+              <li key={navLink.path}>
+                <Link
+                  to={navLink.path}
+                  className={`inline-block px-2 py-2 font-semibold uppercase tracking-wider transition-all duration-200 border-b-4 ${
+                    isActive(navLink)
+                      ? "text-yellow-100 border-yellow-300 drop-shadow-lg"
+                      : "text-yellow-300 dark:text-yellow-200 border-transparent hover:text-yellow-100 hover:drop-shadow-lg"
+                  }`}
+                >
+                  {navLink.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
