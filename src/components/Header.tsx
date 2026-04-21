@@ -1,7 +1,7 @@
 import type { PageType } from "../hooks/useRouter";
 
 interface HeaderProps {
-  onNavigate: (page: PageType) => void;
+  onNavigate: (page: PageType, detail?: string) => void;
   currentPage: PageType;
 }
 

@@ -1,29 +1,60 @@
 import Card from "../components/Card";
 import type { Film } from "../types";
+import type { PageType } from "../hooks/useRouter";
+import { useFetch } from "../hooks/useFetch";
 
-const filmsData: Film[] = [
-  { id: 1, episode: 4, title: "A New Hope", image: "/images/a-new-hope.webp" },
-  { id: 2, episode: 5, title: "The Empire Strikes Back", image: "/images/the-empire-strikes-back.webp" },
-  { id: 3, episode: 6, title: "Return of the Jedi", image: "/images/return-of-the-jedi.webp" },
-  { id: 4, episode: 1, title: "The Phantom Menace", image: "/images/the-phantom-menace.webp" },
-  { id: 5, episode: 2, title: "Attack of the Clones", image: "/images/attack-of-the-clones.webp" },
-  { id: 6, episode: 3, title: "Revenge of the Sith", image: "/images/revenge-of-the-sith.webp" },
-];
+interface FilmsProps {
+  onNavigate: (page: PageType, detail?: string) => void;
+}
 
-export default function Films() {
+export default function Films({ onNavigate }: FilmsProps) {
+  const { data: films, loading, error } = useFetch<Film>("https://swapi.info/api/films");
+
+  if (loading) {
+    return (
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        <h2 className="text-3xl font-bold mb-8 text-yellow-400">Films</h2>
+        <div className="flex justify-center items-center py-12">
+          <p className="text-yellow-300 text-lg">Chargement des films...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        <h2 className="text-3xl font-bold mb-8 text-yellow-400">Films</h2>
+        <div className="flex justify-center items-center py-12">
+          <p className="text-red-400 text-lg">Erreur: {error}</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!films || films.length === 0) {
+    return (
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        <h2 className="text-3xl font-bold mb-8 text-yellow-400">Films</h2>
+        <div className="flex justify-center items-center py-12">
+          <p className="text-yellow-300 text-lg">Aucun film trouvé</p>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
       <h2 className="text-3xl font-bold mb-8 text-yellow-400">
         Films
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filmsData.map((film) => (
+        {films.map((film) => (
           <Card
-            key={film.id}
-            href={`/films/${film.id}`}
-            subtitle={`Episode ${film.episode}`}
+            key={film.url}
+            onClick={() => onNavigate("film-detail", film.title)}
+            subtitle={`Episode ${film.episode_id}`}
             title={film.title}
-            image={film.image}
           />
         ))}
       </div>

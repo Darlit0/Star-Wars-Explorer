@@ -1,19 +1,55 @@
 // Types pour les films
 export interface Film {
-  id: number;
-  episode: number;
   title: string;
-  image: string;
+  episode_id: number;
+  release_date: string;
+  director: string;
+  producer: string;
+  opening_crawl: string;
+  characters: string[];
+  planets: string[];
+  starships: string[];
+  vehicles: string[];
+  species: string[];
+  created: string;
+  edited: string;
+  url: string;
 }
 
 // Types pour les personnages
 export interface Character {
-  id: number;
   name: string;
+  height: string;
+  mass: string;
+  hair_color: string;
+  skin_color: string;
+  eye_color: string;
+  birth_year: string;
+  gender: string;
+  homeworld: string;
+  films: string[];
+  species: string[];
+  vehicles: string[];
+  starships: string[];
+  created: string;
+  edited: string;
+  url: string;
 }
 
 // Types pour les planètes
 export interface Planet {
-  id: number;
   name: string;
+  rotation_period: string;
+  orbital_period: string;
+  diameter: string;
+  climate: string;
+  gravity: string;
+  terrain: string;
+  surface_water: string;
+  population: string;
+  residents: string[];
+  films: string[];
+  created: string;
+  edited: string;
+  url: string;
 }

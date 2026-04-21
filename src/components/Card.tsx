@@ -1,13 +1,13 @@
 interface CardProps {
-  href: string;
   title: string;
   subtitle?: string;
   image?: string;
+  onClick?: () => void;
 }
 
-export default function Card({ href, title, subtitle, image }: CardProps) {
+export default function Card({ title, subtitle, image, onClick }: CardProps) {
   return (
-    <a href={href}>
+    <button onClick={onClick} className="text-left w-full hover:opacity-80 transition-opacity">
       <div className="star-wars-card rounded-lg overflow-hidden h-full flex flex-row">
         {image && (
           <div className="w-10 h-10 flex-shrink-0 bg-gray-900 dark:bg-black">
@@ -29,6 +29,6 @@ export default function Card({ href, title, subtitle, image }: CardProps) {
           </h3>
         </div>
       </div>
-    </a>
+    </button>
   );
 }
