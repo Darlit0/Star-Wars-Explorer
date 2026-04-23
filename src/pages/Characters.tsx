@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import Card from "../components/Card";
+import CharactersList from "../components/CharactersList";
 import type { Character } from "../types";
 import { useFetch } from "../hooks/useFetch";
 
@@ -8,6 +8,10 @@ export default function Characters() {
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
   const { data: characters, loading, error } = useFetch<Character>("https://swapi.info/api/people");
+
+  const handleCharacterClick = (characterName: string) => {
+    navigate(`/characters/${encodeURIComponent(characterName)}`);
+  };
 
   if (loading) {
     return (
@@ -98,20 +102,7 @@ export default function Characters() {
               <p>Aucun personnage trouvé pour "{searchTerm}"</p>
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "8px" }}>
-              {filteredCharacters.map((character) => (
-                <div
-                  key={character.url}
-                  onClick={() => navigate(`/characters/${encodeURIComponent(character.name)}`)}
-                  style={{ cursor: "pointer" }}
-                >
-                  <Card
-                    subtitle={character.birth_year || "Année inconnue"}
-                    title={character.name}
-                  />
-                </div>
-              ))}
-            </div>
+            <CharactersList items={filteredCharacters} onItemClick={handleCharacterClick} />
           )}
         </div>
       </div>

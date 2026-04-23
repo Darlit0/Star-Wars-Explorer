@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import Card from "../components/Card";
+import PlanetsList from "../components/PlanetsList";
 import type { Planet } from "../types";
 import { useFetch } from "../hooks/useFetch";
 
@@ -8,6 +8,10 @@ export default function Planets() {
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
   const { data: planets, loading, error } = useFetch<Planet>("https://swapi.info/api/planets");
+
+  const handlePlanetClick = (planetName: string) => {
+    navigate(`/planets/${encodeURIComponent(planetName)}`);
+  };
 
   if (loading) {
     return (
@@ -98,20 +102,7 @@ export default function Planets() {
               <p>Aucune planète trouvée pour "{searchTerm}"</p>
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "8px" }}>
-              {filteredPlanets.map((planet) => (
-                <div
-                  key={planet.url}
-                  onClick={() => navigate(`/planets/${encodeURIComponent(planet.name)}`)}
-                  style={{ cursor: "pointer" }}
-                >
-                  <Card
-                    subtitle={planet.climate || "Climat inconnu"}
-                    title={planet.name}
-                  />
-                </div>
-              ))}
-            </div>
+            <PlanetsList items={filteredPlanets} onItemClick={handlePlanetClick} />
           )}
         </div>
       </div>

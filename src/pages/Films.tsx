@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import Card from "../components/Card";
+import FilmsList from "../components/FilmsList";
 import type { Film } from "../types";
 import { useFetch } from "../hooks/useFetch";
 
@@ -8,6 +8,10 @@ export default function Films() {
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
   const { data: films, loading, error } = useFetch<Film>("https://swapi.info/api/films");
+
+  const handleFilmClick = (filmTitle: string) => {
+    navigate(`/films/${encodeURIComponent(filmTitle)}`);
+  };
 
   if (loading) {
     return (
@@ -98,20 +102,7 @@ export default function Films() {
               <p>Aucun film trouvé pour "{searchTerm}"</p>
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "8px" }}>
-              {filteredFilms.map((film) => (
-                <div
-                  key={film.url}
-                  onClick={() => navigate(`/films/${encodeURIComponent(film.title)}`)}
-                  style={{ cursor: "pointer" }}
-                >
-                  <Card
-                    subtitle={`Episode ${film.episode_id}`}
-                    title={film.title}
-                  />
-                </div>
-              ))}
-            </div>
+            <FilmsList items={filteredFilms} onItemClick={handleFilmClick} />
           )}
         </div>
       </div>
