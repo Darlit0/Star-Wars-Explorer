@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router";
 import CharactersList from "../components/CharactersList";
 import type { Character } from "../types";
@@ -9,9 +9,17 @@ export default function Characters() {
   const navigate = useNavigate();
   const { data: characters, loading, error } = useFetch<Character>("https://swapi.info/api/people");
 
-  const handleCharacterClick = (characterName: string) => {
-    navigate(`/characters/${encodeURIComponent(characterName)}`);
-  };
+  const handleCharacterClick = useCallback(
+    (characterName: string) => {
+      navigate(`/characters/${encodeURIComponent(characterName)}`);
+    },
+    [navigate]
+  );
+
+  const filteredCharacters = useMemo(
+    () => characters?.filter((character) => character.name.toLowerCase().includes(searchTerm.toLowerCase())) || [],
+    [characters, searchTerm]
+  );
 
   if (loading) {
     return (
@@ -63,10 +71,6 @@ export default function Characters() {
       </main>
     );
   }
-
-  const filteredCharacters = characters.filter((character) =>
-    character.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <main style={{ padding: "8px" }}>

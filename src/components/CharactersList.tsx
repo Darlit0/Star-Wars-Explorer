@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Card from "./Card";
 import type { Character } from "../types";
 
@@ -6,7 +7,7 @@ interface CharactersListProps {
   onItemClick?: (characterName: string) => void;
 }
 
-export default function CharactersList({ items, onItemClick }: CharactersListProps) {
+function CharactersList({ items, onItemClick }: CharactersListProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {items.map((character) => (
@@ -20,3 +21,4 @@ export default function CharactersList({ items, onItemClick }: CharactersListPro
     </div>
   );
 }
+export default memo(CharactersList);

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Card from "./Card";
 import type { Planet } from "../types";
 
@@ -6,7 +7,7 @@ interface PlanetsListProps {
   onItemClick?: (planetName: string) => void;
 }
 
-export default function PlanetsList({ items, onItemClick }: PlanetsListProps) {
+function PlanetsList({ items, onItemClick }: PlanetsListProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {items.map((planet) => (
@@ -20,3 +21,4 @@ export default function PlanetsList({ items, onItemClick }: PlanetsListProps) {
     </div>
   );
 }
+export default memo(PlanetsList);

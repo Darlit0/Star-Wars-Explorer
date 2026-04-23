@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router";
 import FilmsList from "../components/FilmsList";
 import type { Film } from "../types";
@@ -9,9 +9,17 @@ export default function Films() {
   const navigate = useNavigate();
   const { data: films, loading, error } = useFetch<Film>("https://swapi.info/api/films");
 
-  const handleFilmClick = (filmTitle: string) => {
-    navigate(`/films/${encodeURIComponent(filmTitle)}`);
-  };
+  const handleFilmClick = useCallback(
+    (filmTitle: string) => {
+      navigate(`/films/${encodeURIComponent(filmTitle)}`);
+    },
+    [navigate]
+  );
+
+  const filteredFilms = useMemo(
+    () => films?.filter((film) => film.title.toLowerCase().includes(searchTerm.toLowerCase())) || [],
+    [films, searchTerm]
+  );
 
   if (loading) {
     return (
@@ -63,10 +71,6 @@ export default function Films() {
       </main>
     );
   }
-
-  const filteredFilms = films.filter((film) =>
-    film.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <main style={{ padding: "8px" }}>

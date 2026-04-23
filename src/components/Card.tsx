@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 interface CardProps {
   title: string;
   subtitle?: string;
@@ -5,7 +7,7 @@ interface CardProps {
   onClick?: () => void;
 }
 
-export default function Card({ title, subtitle, image, onClick }: CardProps) {
+function Card({ title, subtitle, image, onClick }: CardProps) {
   return (
     <div className="window" style={{ height: "100%" }} onClick={onClick} role="button" tabIndex={0}>
       <div className="title-bar">
@@ -36,3 +38,5 @@ export default function Card({ title, subtitle, image, onClick }: CardProps) {
     </div>
   );
 }
+
+export default memo(Card);

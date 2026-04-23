@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router";
 import PlanetsList from "../components/PlanetsList";
 import type { Planet } from "../types";
@@ -9,9 +9,17 @@ export default function Planets() {
   const navigate = useNavigate();
   const { data: planets, loading, error } = useFetch<Planet>("https://swapi.info/api/planets");
 
-  const handlePlanetClick = (planetName: string) => {
-    navigate(`/planets/${encodeURIComponent(planetName)}`);
-  };
+  const handlePlanetClick = useCallback(
+    (planetName: string) => {
+      navigate(`/planets/${encodeURIComponent(planetName)}`);
+    },
+    [navigate]
+  );
+
+  const filteredPlanets = useMemo(
+    () => planets?.filter((planet) => planet.name.toLowerCase().includes(searchTerm.toLowerCase())) || [],
+    [planets, searchTerm]
+  );
 
   if (loading) {
     return (
@@ -63,10 +71,6 @@ export default function Planets() {
       </main>
     );
   }
-
-  const filteredPlanets = planets.filter((planet) =>
-    planet.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <main style={{ padding: "8px" }}>
